@@ -107,4 +107,14 @@ class MainTest {
         assertTrue(ekran.contains("2024002 - Zeynep Çelik (3 ders)  Ortalama: 89.12"));
         assertTrue(ekran.contains("Eşleşen öğrenci bulunamadı."));
     }
+
+    @Test
+    @DisplayName("Ders kaydı silme onay ister ve öğrenci raporuna yansır")
+    void dersKaydiSilme() {
+        String ekran = calistir(geciciKlasor.resolve("veri.txt"),
+                "11\n18\n2024001\nmat101\nh\n18\n2024001\nmat101\nE\n4\n2024001\n0\n");
+        assertTrue(ekran.contains("İptal edildi."));
+        assertTrue(ekran.contains("Ders kaydı silindi: Ali Demir - MAT101 Matematik I"));
+        assertTrue(ekran.contains("=== 2024001 - Ali Demir (1 ders) ==="));
+    }
 }

@@ -82,6 +82,7 @@ public class Main {
         secenekEkle("15", "Harf notu dağılımı", this::harfDagilimi);
         secenekEkle("16", "CSV olarak dışa aktar", this::csvAktar);
         secenekEkle("17", "Öğrenci ara", this::ogrenciAra);
+        secenekEkle("18", "Öğrencinin ders kaydını sil", this::dersKaydiSil);
     }
 
     private void secenekEkle(String tus, String baslik, Islem islem) {
@@ -190,6 +191,22 @@ public class Main {
             cikti.printf(Locale.ROOT, "%s  Ortalama: %.2f%n", ogrenci.rapor(),
                     defter.ogrenciOrtalamasi(ogrenci.getOgrenciNo()));
         }
+    }
+
+    private void dersKaydiSil() {
+        String no = oku("Öğrenci no: ");
+        String kod = oku("Ders kodu: ");
+        Ogrenci ogrenci = defter.ogrenciBul(no);
+        Ders ders = defter.dersBul(kod);
+        var not = defter.notGetir(no, kod);
+        String onay = oku(ogrenci.tamAd() + " için " + ders + " kaydı ve notu (" + not.harfNotu()
+                + ") silinecek. Emin misiniz? (E/h): ");
+        if (!onay.equalsIgnoreCase("E")) {
+            cikti.println("İptal edildi.");
+            return;
+        }
+        defter.dersKaydiSil(no, kod);
+        cikti.println("Ders kaydı silindi: " + ogrenci.tamAd() + " - " + ders);
     }
 
     private void ogrenciSil() {

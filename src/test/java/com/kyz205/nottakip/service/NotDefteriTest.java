@@ -258,6 +258,33 @@ class NotDefteriTest {
     }
 
     @Test
+    @DisplayName("Ders kaydı silinince not ve ders listesi güncellenir, diğer kayıtlar korunur")
+    void dersKaydiSil() {
+        defter.notAta("1001", "KYZ205", 90, 90);
+        defter.notAta("1001", "MAT101", 50, 50);
+        defter.notAta("1002", "KYZ205", 60, 60);
+
+        Not silinen = defter.dersKaydiSil("1001", "mat101");
+        assertEquals(50.0, silinen.ortalama(), 0.0001);
+        assertTrue(!defter.ogrenciBul("1001").dersAliyorMu(mat));
+        assertThrows(KayitBulunamadiException.class, () -> defter.notGetir("1001", "MAT101"));
+        assertEquals(90.0, defter.ogrenciOrtalamasi("1001"), 0.0001);
+        assertEquals(2, defter.dersiAlanSayisi("KYZ205"));
+        assertEquals(1, defter.tumNotlar().get("1001").size());
+    }
+
+    @Test
+    @DisplayName("Öğrencinin almadığı dersin kaydı silinemez")
+    void olmayanDersKaydiSilinemez() {
+        assertThrows(KayitBulunamadiException.class, () -> defter.dersKaydiSil("1001", "KYZ205"));
+        assertThrows(KayitBulunamadiException.class, () -> defter.dersKaydiSil("9999", "KYZ205"));
+
+        defter.notAta("1001", "KYZ205", 70, 70);
+        defter.dersKaydiSil("1001", "KYZ205");
+        assertTrue(defter.tumNotlar().isEmpty());
+    }
+
+    @Test
     @DisplayName("Öğrenci raporu ders ve ortalama bilgisini içerir")
     void ogrenciRaporu() {
         defter.notAta("1001", "KYZ205", 80, 90);

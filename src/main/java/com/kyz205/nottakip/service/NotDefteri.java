@@ -173,6 +173,24 @@ public class NotDefteri {
         return not;
     }
 
+    /**
+     * Öğrencinin bir dersteki kaydını siler: notu kaldırır ve dersi öğrencinin
+     * ders listesinden çıkarır. Silinen notu döndürür. Öğrenci o dersi
+     * almıyorsa KayitBulunamadiException fırlatır.
+     */
+    public Not dersKaydiSil(String ogrenciNo, String dersKodu) {
+        Ogrenci ogrenci = ogrenciBul(ogrenciNo);
+        Ders ders = dersBul(dersKodu);
+        Not silinen = notGetir(ogrenci.getOgrenciNo(), ders.getKod());
+        Map<String, Not> ogrencininNotlari = notlar.get(ogrenci.getOgrenciNo());
+        ogrencininNotlari.remove(ders.getKod());
+        if (ogrencininNotlari.isEmpty()) {
+            notlar.remove(ogrenci.getOgrenciNo());
+        }
+        ogrenci.dersCikar(ders);
+        return silinen;
+    }
+
     /** Öğrencinin aldığı derslerin notlarını ders sırasıyla döndürür. */
     public Map<Ders, Not> ogrencininNotlari(String ogrenciNo) {
         Ogrenci ogrenci = ogrenciBul(ogrenciNo);

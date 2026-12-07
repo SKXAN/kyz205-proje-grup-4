@@ -25,6 +25,7 @@ konsol tabanlı bir Java uygulaması.
 - Harf notu dağılımı (ders bazlı veya tüm dersler), konsolda çubuk grafik olarak
 - Genel ve ders bazlı başarı sıralaması
 - Öğrenci ve ders silme (bağlı notlar da temizlenir, onay sorulur)
+- Öğrencinin tek bir dersteki kaydını ve notunu silme
 - Verileri metin dosyasına kaydetme ve geri yükleme
 - Genel sıralamayı ve ders not listesini Excel uyumlu CSV dosyasına aktarma
 - Öğrenci arama: ad, soyad veya numaranın bir parçasıyla; büyük/küçük harf ve Türkçe harf duyarsız
@@ -306,6 +307,7 @@ Program açıldığında numaralı bir menü görünür:
 15) Harf notu dağılımı
 16) CSV olarak dışa aktar
 17) Öğrenci ara
+18) Öğrencinin ders kaydını sil
 0) Çıkış (veriler otomatik kaydedilir)
 Seçiminiz:
 ```
@@ -402,7 +404,7 @@ alanlar çift tırnak içine alınır.
 
 ## Testler
 
-JUnit 5 ile yazılmış 59 birim testi bulunur:
+JUnit 5 ile yazılmış 62 birim testi bulunur:
 
 | Test sınıfı | Kapsam |
 |-------------|--------|
@@ -432,6 +434,6 @@ olarak nokta kullanılır. Testler Türkçe ve İngilizce yerel ayarların ikisi
 | En az 1 kalıtım veya arayüz | `Kisi` kalıtımı ve `Raporlanabilir` arayüzü |
 | Koleksiyon veya dosya G/Ç | Her ikisi: `HashMap`/`ArrayList`/`EnumMap` ve `DosyaYoneticisi`, `CsvDisaAktarici` |
 | UML sınıf diyagramı | Yukarıda (Mermaid) ve `docs/uml.puml` |
-| En az 3 birim testi | 59 test |
+| En az 3 birim testi | 62 test |
 | README.md | Bu dosya |
 | GitHub reposu | `kyz205-proje-grup-4` |
