@@ -285,6 +285,20 @@ class NotDefteriTest {
     }
 
     @Test
+    @DisplayName("Dersin öğretim üyesi değiştirilir, önceki öğretim üyesi döndürülür")
+    void ogretimUyesiAta() {
+        Ogretmen yeni = new Ogretmen("Mehmet", "Kaya", "Matematik");
+        Ogretmen onceki = defter.ogretimUyesiAta("mat101", yeni);
+
+        assertEquals("Ayşe Yılmaz", onceki.tamAd());
+        assertEquals("Mehmet Kaya", defter.dersBul("MAT101").getOgretimUyesi().tamAd());
+        // Aynı öğretim üyesini paylaşan diğer ders etkilenmemeli
+        assertEquals("Ayşe Yılmaz", defter.dersBul("KYZ205").getOgretimUyesi().tamAd());
+        assertThrows(KayitBulunamadiException.class, () -> defter.ogretimUyesiAta("YOK101", yeni));
+        assertThrows(NullPointerException.class, () -> defter.ogretimUyesiAta("MAT101", null));
+    }
+
+    @Test
     @DisplayName("Öğrenci raporu ders ve ortalama bilgisini içerir")
     void ogrenciRaporu() {
         defter.notAta("1001", "KYZ205", 80, 90);

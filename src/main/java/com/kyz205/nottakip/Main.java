@@ -83,6 +83,7 @@ public class Main {
         secenekEkle("16", "CSV olarak dışa aktar", this::csvAktar);
         secenekEkle("17", "Öğrenci ara", this::ogrenciAra);
         secenekEkle("18", "Öğrencinin ders kaydını sil", this::dersKaydiSil);
+        secenekEkle("19", "Dersin öğretim üyesini değiştir", this::ogretimUyesiDegistir);
     }
 
     private void secenekEkle(String tus, String baslik, Islem islem) {
@@ -207,6 +208,18 @@ public class Main {
         }
         defter.dersKaydiSil(no, kod);
         cikti.println("Ders kaydı silindi: " + ogrenci.tamAd() + " - " + ders);
+    }
+
+    private void ogretimUyesiDegistir() {
+        String kod = oku("Ders kodu: ");
+        Ders ders = defter.dersBul(kod);
+        Ogretmen mevcut = ders.getOgretimUyesi();
+        cikti.println("Mevcut öğretim üyesi: " + (mevcut == null ? "Atanmamış" : mevcut.rapor()));
+        String ad = oku("Yeni öğretim üyesi adı: ");
+        String soyad = oku("Yeni öğretim üyesi soyadı: ");
+        String brans = oku("Branş: ");
+        defter.ogretimUyesiAta(kod, new Ogretmen(ad, soyad, brans));
+        cikti.println("Öğretim üyesi güncellendi: " + ders.rapor());
     }
 
     private void ogrenciSil() {

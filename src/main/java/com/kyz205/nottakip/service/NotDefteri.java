@@ -5,6 +5,7 @@ import com.kyz205.nottakip.model.DersIstatistigi;
 import com.kyz205.nottakip.model.HarfNotu;
 import com.kyz205.nottakip.model.Not;
 import com.kyz205.nottakip.model.Ogrenci;
+import com.kyz205.nottakip.model.Ogretmen;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -79,6 +80,19 @@ public class NotDefteri {
             ogrenci.dersCikar(ders);
         }
         return ders;
+    }
+
+    /**
+     * Dersin öğretim üyesini değiştirir ve önceki öğretim üyesini döndürür
+     * (daha önce atanmamışsa null). Ders kayıtlı değilse
+     * KayitBulunamadiException fırlatır.
+     */
+    public Ogretmen ogretimUyesiAta(String dersKodu, Ogretmen yeni) {
+        Objects.requireNonNull(yeni, "Öğretim üyesi null olamaz.");
+        Ders ders = dersBul(dersKodu);
+        Ogretmen onceki = ders.getOgretimUyesi();
+        ders.setOgretimUyesi(yeni);
+        return onceki;
     }
 
     public Ogrenci ogrenciBul(String ogrenciNo) {

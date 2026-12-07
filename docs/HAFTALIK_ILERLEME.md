@@ -18,7 +18,14 @@ branch'ine Pull Request ile girmiştir. Tarihler commit tarihidir.
 | 7 | 17.11.2026 | Hasan | Hatalı giriş ve yeni özellikler (14, 15, 16) elle test edildi, çıktılar kaydedildi | #8 |
 | 8 | 23.11.2026 | Kamer | Menü yapısı tabloya dönüştürüldü, girdi/çıktı akışları dışarıdan verilebilir oldu, menü için 6 uçtan uca test (51 test); sunum senaryosu yazıldı | #9 |
 | 8 | 28.11.2026 | Hasan | Menü düzenlemesi sonrası testler koşuldu; Türkçe yerel ayarda yüzde biçimlendirmesinin farklı çıktığı fark edildi (PR #10 geri çekildi, düzeltme 10. haftada yapıldı) | #10 |
-| 10 | 07.12.2026 | Kamer | Yerel ayar düzeltmesi: biçimlendirme ve harf dönüşümleri `Locale.ROOT` ile sabitlendi, `fiz101` → `FİZ101` hatası giderildi, Türkçe yerel ayar testleri eklendi (55 test) | |
+| 10 | 07.12.2026 | Kamer | Yerel ayar düzeltmesi: biçimlendirme ve harf dönüşümleri `Locale.ROOT` ile sabitlendi, `fiz101` → `FİZ101` hatası giderildi, Türkçe yerel ayar testleri eklendi (55 test) | #11 |
+| 10 | 08.12.2026 | Kamer | Öğrenci arama: ad, soyad veya numaraya göre, Türkçe harf duyarsız (59 test). *19–25 Ekim haftasının telafisi* | |
+| 10 | 08.12.2026 | Kamer | Öğrencinin tek bir dersteki kaydını ve notunu silme (62 test). *16–22 Kasım haftasının telafisi* | |
+| 10 | 08.12.2026 | Kamer | Dersin öğretim üyesini değiştirme (64 test); belgeler güncellendi. *30 Kasım–6 Aralık haftasının telafisi* | |
+
+**Telafi notu:** 19–25 Ekim, 16–22 Kasım ve 30 Kasım–6 Aralık haftalarında Kamer'in commit'i
+bulunmamaktadır (ilk iki haftada Hasan'ın commit'i vardır). Bu haftalar için planlanan
+geliştirmeler 08.12.2026 tarihinde yapılmış ve tabloda telafi olarak işaretlenmiştir.
 
 ## Kalan işler
 

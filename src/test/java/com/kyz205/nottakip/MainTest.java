@@ -117,4 +117,18 @@ class MainTest {
         assertTrue(ekran.contains("Ders kaydı silindi: Ali Demir - MAT101 Matematik I"));
         assertTrue(ekran.contains("=== 2024001 - Ali Demir (1 ders) ==="));
     }
+
+    @Test
+    @DisplayName("Öğretim üyesi değiştirme ders listesine yansır ve dosyaya kaydedilir")
+    void ogretimUyesiDegistirme() {
+        Path veri = geciciKlasor.resolve("veri.txt");
+        String ekran = calistir(veri, "11\n19\nkyz101\nVeli\nKara\nFizik\n0\n");
+        assertTrue(ekran.contains("Mevcut öğretim üyesi: Ayşe Yılmaz (Bilgisayar Mühendisliği)"));
+        assertTrue(ekran.contains(
+                "Öğretim üyesi güncellendi: KYZ101 Programlamaya Giriş (3 kredi) - Veli Kara"));
+
+        String ikinciAcilis = calistir(veri, "8\n0\n");
+        assertTrue(ikinciAcilis.contains("KYZ101 Programlamaya Giriş (3 kredi) - Veli Kara"));
+        assertTrue(ikinciAcilis.contains("KYZ205 Nesne Tabanlı Programlama (4 kredi) - Ayşe Yılmaz"));
+    }
 }
