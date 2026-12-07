@@ -14,6 +14,7 @@ import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 
@@ -89,7 +90,7 @@ public class NotDefteri {
     }
 
     public Ders dersBul(String dersKodu) {
-        Ders ders = dersler.get(dersKodu == null ? null : dersKodu.trim().toUpperCase());
+        Ders ders = dersler.get(dersKodu == null ? null : dersKodu.trim().toUpperCase(Locale.ROOT));
         if (ders == null) {
             throw new KayitBulunamadiException("Ders bulunamadı: " + dersKodu);
         }
@@ -256,15 +257,15 @@ public class NotDefteri {
             sb.append("Bu dersi alan öğrenci yok.").append(System.lineSeparator());
             return sb.toString();
         }
-        sb.append(String.format("Öğrenci sayısı : %d", ist.getOgrenciSayisi())).append(System.lineSeparator());
-        sb.append(String.format("Sınıf ortalaması: %.2f", ist.getOrtalama())).append(System.lineSeparator());
-        sb.append(String.format("En yüksek       : %.2f (%s)", ist.getEnYuksekNot().ortalama(),
+        sb.append(String.format(Locale.ROOT, "Öğrenci sayısı : %d", ist.getOgrenciSayisi())).append(System.lineSeparator());
+        sb.append(String.format(Locale.ROOT, "Sınıf ortalaması: %.2f", ist.getOrtalama())).append(System.lineSeparator());
+        sb.append(String.format(Locale.ROOT, "En yüksek       : %.2f (%s)", ist.getEnYuksekNot().ortalama(),
                 ist.getEnYuksekOgrenci().tamAd())).append(System.lineSeparator());
-        sb.append(String.format("En düşük        : %.2f (%s)", ist.getEnDusukNot().ortalama(),
+        sb.append(String.format(Locale.ROOT, "En düşük        : %.2f (%s)", ist.getEnDusukNot().ortalama(),
                 ist.getEnDusukOgrenci().tamAd())).append(System.lineSeparator());
-        sb.append(String.format("Geçen / Kalan   : %d / %d", ist.getGecenSayisi(), ist.getKalanSayisi()))
+        sb.append(String.format(Locale.ROOT, "Geçen / Kalan   : %d / %d", ist.getGecenSayisi(), ist.getKalanSayisi()))
           .append(System.lineSeparator());
-        sb.append(String.format("Başarı oranı    : %%%.1f", ist.getBasariOrani())).append(System.lineSeparator());
+        sb.append(String.format(Locale.ROOT, "Başarı oranı    : %%%.1f", ist.getBasariOrani())).append(System.lineSeparator());
         return sb.toString();
     }
 
@@ -330,7 +331,7 @@ public class NotDefteri {
         for (Map.Entry<HarfNotu, Integer> giris : dagilim.entrySet()) {
             int sayi = giris.getValue();
             double yuzde = 100.0 * sayi / toplam;
-            sb.append(String.format("%-3s %3d  %5.1f%%  %s", giris.getKey(), sayi, yuzde, "*".repeat(sayi)))
+            sb.append(String.format(Locale.ROOT, "%-3s %3d  %5.1f%%  %s", giris.getKey(), sayi, yuzde, "*".repeat(sayi)))
               .append(System.lineSeparator());
         }
         sb.append("Toplam not sayısı: ").append(toplam).append(System.lineSeparator());
@@ -394,11 +395,11 @@ public class NotDefteri {
             return sb.toString();
         }
         for (Map.Entry<Ders, Not> giris : notlari.entrySet()) {
-            sb.append(String.format("%-8s %-30s %s", giris.getKey().getKod(),
+            sb.append(String.format(Locale.ROOT, "%-8s %-30s %s", giris.getKey().getKod(),
                             giris.getKey().getAd(), giris.getValue()))
               .append(System.lineSeparator());
         }
-        sb.append(String.format("Genel Ortalama: %.2f   GANO: %.2f",
+        sb.append(String.format(Locale.ROOT, "Genel Ortalama: %.2f   GANO: %.2f",
                         ogrenciOrtalamasi(ogrenciNo), ogrenciGano(ogrenciNo)))
           .append(System.lineSeparator());
         return sb.toString();

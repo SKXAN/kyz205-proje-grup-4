@@ -15,6 +15,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Scanner;
 
@@ -256,7 +257,7 @@ public class Main {
             cikti.println(ders + " dersine henüz not girilmemiş.");
             return;
         }
-        cikti.printf("%s dersi sınıf ortalaması: %.2f (%d öğrenci)%n",
+        cikti.printf(Locale.ROOT, "%s dersi sınıf ortalaması: %.2f (%d öğrenci)%n",
                 ders, defter.dersOrtalamasi(kod), alan);
     }
 
@@ -269,7 +270,7 @@ public class Main {
         cikti.println("Sıra  No         Ad Soyad                 Ortalama  GANO");
         int i = 1;
         for (Ogrenci o : sira) {
-            cikti.printf("%-5d %-10s %-24s %8.2f  %.2f%n", i++, o.getOgrenciNo(), o.tamAd(),
+            cikti.printf(Locale.ROOT, "%-5d %-10s %-24s %8.2f  %.2f%n", i++, o.getOgrenciNo(), o.tamAd(),
                     defter.ogrenciOrtalamasi(o.getOgrenciNo()), defter.ogrenciGano(o.getOgrenciNo()));
         }
     }
@@ -285,7 +286,7 @@ public class Main {
         cikti.println(ders + " başarı sıralaması:");
         int i = 1;
         for (Ogrenci o : sira) {
-            cikti.printf("%-5d %-10s %-24s %s%n", i++, o.getOgrenciNo(), o.tamAd(),
+            cikti.printf(Locale.ROOT, "%-5d %-10s %-24s %s%n", i++, o.getOgrenciNo(), o.tamAd(),
                     defter.notGetir(o.getOgrenciNo(), kod));
         }
     }

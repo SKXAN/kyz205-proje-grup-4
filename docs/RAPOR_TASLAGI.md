@@ -154,7 +154,7 @@ secenekEkle("15", "Harf notu dağılımı", this::harfDagilimi);
 
 ## 5. Test
 
-Projede JUnit 5 ile yazılmış 51 birim testi vardır; tamamı geçmektedir.
+Projede JUnit 5 ile yazılmış 55 birim testi vardır; tamamı Türkçe ve İngilizce yerel ayarda geçmektedir.
 
 | Test sınıfı | Test sayısı | Ne test ediyor |
 |-------------|-------------|----------------|
@@ -166,6 +166,7 @@ Projede JUnit 5 ile yazılmış 51 birim testi vardır; tamamı geçmektedir.
 | `DosyaYoneticisiTest` | 6 | Kaydet/yükle döngüsü, ayırıcı karakter kaçışı, eksik alan, bozuk dosya |
 | `CsvDisaAktariciTest` | 5 | CSV başlık ve satırları, özel karakter kaçışı, boş defter |
 | `MainTest` | 6 | Menünün uçtan uca denenmesi: hazır girdi verilir, ekran çıktısı kontrol edilir |
+| `YerelAyarTest` | 4 | Türkçe yerel ayarda ders kodu dönüşümü, ondalık ayırıcı, eşitlik ve hashCode tutarlılığı |
 
 Birim testlerine ek olarak program elle de denenmiştir; koşum kayıtları
 `docs/test-sonuclari.md`, elle yapılan denemelerin çıktıları `docs/manuel-test.md` dosyasındadır.
@@ -198,6 +199,10 @@ Birim testlerine ek olarak program elle de denenmiştir; koşum kayıtları
   sayfası UTF-8 yapıldı (`chcp 65001`) ve Java'ya çıktı kodlaması parametreyle verildi.
 - **Ad veya ders adında `;` geçince veri dosyası bozuluyordu.** Ayırıcı karakter için
   kaçış mekanizması eklendi ve alan sayısı doğrulaması yapıldı.
+- **Program Türkçe ayarlı bilgisayarda farklı davranıyordu.** Test koşumunda bir testin yalnızca
+  Türkçe yerel ayarda kaldığı görüldü: ondalık ayırıcı virgül çıkıyor, `fiz101` ders kodu da
+  noktalı İ ile `FİZ101` oluyordu. Biçimlendirme ve büyük/küçük harf dönüşümleri
+  `Locale.ROOT` ile sabitlendi, Türkçe yerel ayarı açıkça deneyen testler eklendi.
 - **CSV dosyası Excel'de tek sütunda ve bozuk harflerle açılıyordu.** Ayırıcı `;`, ondalık
   ayırıcı `,` yapıldı ve dosyanın başına UTF-8 BOM eklendi.
 
