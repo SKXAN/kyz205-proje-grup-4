@@ -16,7 +16,9 @@ branch'ine Pull Request ile girmiştir. Tarihler commit tarihidir.
 | 6 | 15.11.2026 | Kamer | CSV dışa aktarma: genel sıralama ve ders not listesi Excel uyumlu dosyaya yazılıyor (42 test) | #7 |
 | 6 | 15.11.2026 | Kamer | Veri dosyasında ayırıcı karakter kaçışı ve alan sayısı doğrulaması (45 test); README ve rapor güncellendi | #7 |
 | 7 | 17.11.2026 | Hasan | Hatalı giriş ve yeni özellikler (14, 15, 16) elle test edildi, çıktılar kaydedildi | #8 |
-| 8 | 23.11.2026 | Kamer | Menü yapısı tabloya dönüştürüldü, girdi/çıktı akışları dışarıdan verilebilir oldu, menü için 6 uçtan uca test (51 test); sunum senaryosu yazıldı | |
+| 8 | 23.11.2026 | Kamer | Menü yapısı tabloya dönüştürüldü, girdi/çıktı akışları dışarıdan verilebilir oldu, menü için 6 uçtan uca test (51 test); sunum senaryosu yazıldı | #9 |
+| 8 | 28.11.2026 | Hasan | Menü düzenlemesi sonrası testler koşuldu; Türkçe yerel ayarda yüzde biçimlendirmesinin farklı çıktığı fark edildi (PR #10 geri çekildi, düzeltme 10. haftada yapıldı) | #10 |
+| 10 | 07.12.2026 | Kamer | Yerel ayar düzeltmesi: biçimlendirme ve harf dönüşümleri `Locale.ROOT` ile sabitlendi, `fiz101` → `FİZ101` hatası giderildi, Türkçe yerel ayar testleri eklendi (55 test) | |
 
 ## Kalan işler
 

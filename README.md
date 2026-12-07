@@ -239,6 +239,7 @@ kyz205-proje-grup-4/
     │       └── KayitBulunamadiException.java
     └── test/java/com/kyz205/nottakip/
         ├── MainTest.java                     Menünün uçtan uca testleri
+        ├── YerelAyarTest.java                Türkçe yerel ayar testleri
         ├── model/NotTest.java
         ├── model/HarfNotuTest.java
         ├── model/OgrenciTest.java
@@ -399,7 +400,7 @@ alanlar çift tırnak içine alınır.
 
 ## Testler
 
-JUnit 5 ile yazılmış 51 birim testi bulunur:
+JUnit 5 ile yazılmış 55 birim testi bulunur:
 
 | Test sınıfı | Kapsam |
 |-------------|--------|
@@ -411,10 +412,15 @@ JUnit 5 ile yazılmış 51 birim testi bulunur:
 | `DosyaYoneticisiTest` | Kaydet/yükle döngüsü, ayırıcı karakter kaçışı, eksik alan ve hatalı dosya |
 | `CsvDisaAktariciTest` | Sıralama ve ders notu CSV çıktısı, özel karakter kaçışı, boş defter |
 | `MainTest` | Menünün uçtan uca denenmesi: sıralama, geçersiz seçim, hata mesajı, oturumlar arası kayıt, girdi sonu |
+| `YerelAyarTest` | Türkçe yerel ayarda ders kodu dönüşümü (i/İ), ondalık ayırıcı ve eşitlik tutarlılığı |
 
 ```bash
 mvnw.cmd test
 ```
+
+Program bilgisayarın dil ve bölge ayarından bağımsız çalışır: ders kodları her zaman
+aynı biçimde büyük harfe çevrilir (`fiz101` → `FIZ101`) ve raporlarda ondalık ayırıcı
+olarak nokta kullanılır. Testler Türkçe ve İngilizce yerel ayarların ikisinde de geçer.
 
 ## Şartname Karşılığı
 
@@ -424,6 +430,6 @@ mvnw.cmd test
 | En az 1 kalıtım veya arayüz | `Kisi` kalıtımı ve `Raporlanabilir` arayüzü |
 | Koleksiyon veya dosya G/Ç | Her ikisi: `HashMap`/`ArrayList`/`EnumMap` ve `DosyaYoneticisi`, `CsvDisaAktarici` |
 | UML sınıf diyagramı | Yukarıda (Mermaid) ve `docs/uml.puml` |
-| En az 3 birim testi | 51 test |
+| En az 3 birim testi | 55 test |
 | README.md | Bu dosya |
 | GitHub reposu | `kyz205-proje-grup-4` |

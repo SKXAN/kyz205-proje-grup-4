@@ -1,5 +1,6 @@
 package com.kyz205.nottakip.model;
 
+import java.util.Locale;
 import java.util.Objects;
 
 /**
@@ -54,6 +55,6 @@ public abstract class Kisi implements Raporlanabilir {
 
     @Override
     public int hashCode() {
-        return Objects.hash(ad.toLowerCase(), soyad.toLowerCase());
+        return Objects.hash(ad.toLowerCase(Locale.ROOT), soyad.toLowerCase(Locale.ROOT));
     }
 }

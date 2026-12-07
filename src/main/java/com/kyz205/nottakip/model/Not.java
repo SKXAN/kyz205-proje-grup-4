@@ -1,5 +1,7 @@
 package com.kyz205.nottakip.model;
 
+import java.util.Locale;
+
 /**
  * Bir öğrencinin bir dersteki vize ve final notlarını tutar;
  * ağırlıklı ortalama ve harf notunu hesaplar.
@@ -55,7 +57,7 @@ public class Not {
 
     @Override
     public String toString() {
-        return String.format("Vize: %5.1f  Final: %5.1f  Ortalama: %6.2f  Harf: %s",
+        return String.format(Locale.ROOT, "Vize: %5.1f  Final: %5.1f  Ortalama: %6.2f  Harf: %s",
                 vize, finalNotu, ortalama(), harfNotu());
     }
 }

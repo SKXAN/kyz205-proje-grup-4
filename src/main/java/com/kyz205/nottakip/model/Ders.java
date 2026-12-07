@@ -1,5 +1,7 @@
 package com.kyz205.nottakip.model;
 
+import java.util.Locale;
+
 /**
  * Bir dersi temsil eder: kod, ad, kredi ve dersi veren öğretim üyesi.
  */
@@ -24,7 +26,7 @@ public class Ders implements Raporlanabilir {
         if (kredi <= 0) {
             throw new IllegalArgumentException("Kredi pozitif olmalıdır.");
         }
-        this.kod = kod.trim().toUpperCase();
+        this.kod = kod.trim().toUpperCase(Locale.ROOT);
         this.ad = ad.trim();
         this.kredi = kredi;
         this.ogretimUyesi = ogretimUyesi;
