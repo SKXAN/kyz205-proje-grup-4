@@ -27,6 +27,7 @@ konsol tabanlı bir Java uygulaması.
 - Öğrenci ve ders silme (bağlı notlar da temizlenir, onay sorulur)
 - Verileri metin dosyasına kaydetme ve geri yükleme
 - Genel sıralamayı ve ders not listesini Excel uyumlu CSV dosyasına aktarma
+- Öğrenci arama: ad, soyad veya numaranın bir parçasıyla; büyük/küçük harf ve Türkçe harf duyarsız
 - Açılışta `notdefteri.txt` varsa otomatik yükleme, çıkışta otomatik kaydetme
 - Hatalı girişlerde (0–100 dışı not, mükerrer kayıt, olmayan öğrenci) anlamlı hata mesajları
 
@@ -304,6 +305,7 @@ Program açıldığında numaralı bir menü görünür:
 14) Ders istatistikleri
 15) Harf notu dağılımı
 16) CSV olarak dışa aktar
+17) Öğrenci ara
 0) Çıkış (veriler otomatik kaydedilir)
 Seçiminiz:
 ```
@@ -400,7 +402,7 @@ alanlar çift tırnak içine alınır.
 
 ## Testler
 
-JUnit 5 ile yazılmış 55 birim testi bulunur:
+JUnit 5 ile yazılmış 59 birim testi bulunur:
 
 | Test sınıfı | Kapsam |
 |-------------|--------|
@@ -430,6 +432,6 @@ olarak nokta kullanılır. Testler Türkçe ve İngilizce yerel ayarların ikisi
 | En az 1 kalıtım veya arayüz | `Kisi` kalıtımı ve `Raporlanabilir` arayüzü |
 | Koleksiyon veya dosya G/Ç | Her ikisi: `HashMap`/`ArrayList`/`EnumMap` ve `DosyaYoneticisi`, `CsvDisaAktarici` |
 | UML sınıf diyagramı | Yukarıda (Mermaid) ve `docs/uml.puml` |
-| En az 3 birim testi | 55 test |
+| En az 3 birim testi | 59 test |
 | README.md | Bu dosya |
 | GitHub reposu | `kyz205-proje-grup-4` |

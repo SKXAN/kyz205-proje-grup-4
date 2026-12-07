@@ -81,6 +81,7 @@ public class Main {
         secenekEkle("14", "Ders istatistikleri", this::dersIstatistikleri);
         secenekEkle("15", "Harf notu dağılımı", this::harfDagilimi);
         secenekEkle("16", "CSV olarak dışa aktar", this::csvAktar);
+        secenekEkle("17", "Öğrenci ara", this::ogrenciAra);
     }
 
     private void secenekEkle(String tus, String baslik, Islem islem) {
@@ -175,6 +176,20 @@ public class Main {
         Ogretmen hoca = new Ogretmen(hocaAd, hocaSoyad, brans);
         defter.dersEkle(new Ders(kod, ad, kredi, hoca));
         cikti.println("Ders eklendi.");
+    }
+
+    private void ogrenciAra() {
+        String aranan = oku("Aranacak ad, soyad veya numara: ");
+        List<Ogrenci> bulunanlar = defter.ogrenciAra(aranan);
+        if (bulunanlar.isEmpty()) {
+            cikti.println("Eşleşen öğrenci bulunamadı.");
+            return;
+        }
+        cikti.println(bulunanlar.size() + " öğrenci bulundu:");
+        for (Ogrenci ogrenci : bulunanlar) {
+            cikti.printf(Locale.ROOT, "%s  Ortalama: %.2f%n", ogrenci.rapor(),
+                    defter.ogrenciOrtalamasi(ogrenci.getOgrenciNo()));
+        }
     }
 
     private void ogrenciSil() {

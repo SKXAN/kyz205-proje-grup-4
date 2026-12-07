@@ -105,6 +105,46 @@ public class NotDefteri {
         return Collections.unmodifiableCollection(dersler.values());
     }
 
+    // ---------------------------------------------------------------- arama
+
+    private static final Locale TURKCE = Locale.forLanguageTag("tr-TR");
+
+    /**
+     * Numarasında, adında veya soyadında aranan metin geçen öğrencileri kayıt
+     * sırasıyla döndürür. Büyük/küçük harf ayrımı yapılmaz ve Türkçe harfler
+     * sade karşılıklarıyla eşleşir; örneğin "celik" araması "Çelik" soyadını bulur.
+     * Arama metni boşsa IllegalArgumentException fırlatır.
+     */
+    public List<Ogrenci> ogrenciAra(String aranan) {
+        if (aranan == null || aranan.isBlank()) {
+            throw new IllegalArgumentException("Arama metni boş olamaz.");
+        }
+        String anahtar = sadelestir(aranan.trim());
+        List<Ogrenci> bulunanlar = new ArrayList<>();
+        for (Ogrenci ogrenci : ogrenciler.values()) {
+            if (sadelestir(ogrenci.getOgrenciNo()).contains(anahtar)
+                    || sadelestir(ogrenci.tamAd()).contains(anahtar)) {
+                bulunanlar.add(ogrenci);
+            }
+        }
+        return bulunanlar;
+    }
+
+    /**
+     * Karşılaştırma için metni küçük harfe çevirir ve Türkçe harfleri sade
+     * karşılıklarına indirger (ç-c, ğ-g, ı-i, ö-o, ş-s, ü-u). Küçültme her
+     * bilgisayarda aynı sonucu versin diye Türkçe yerel ayar açıkça verilir.
+     */
+    private static String sadelestir(String metin) {
+        return metin.toLowerCase(TURKCE)
+                .replace('ç', 'c')
+                .replace('ğ', 'g')
+                .replace('ı', 'i')
+                .replace('ö', 'o')
+                .replace('ş', 's')
+                .replace('ü', 'u');
+    }
+
     // ------------------------------------------------------------------ not
 
     /**

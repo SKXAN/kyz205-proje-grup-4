@@ -229,6 +229,35 @@ class NotDefteriTest {
     }
 
     @Test
+    @DisplayName("Öğrenci numaranın bir parçasıyla aranabilir")
+    void numaraIleArama() {
+        assertEquals(3, defter.ogrenciAra("100").size());
+        List<Ogrenci> bulunanlar = defter.ogrenciAra("1002");
+        assertEquals(1, bulunanlar.size());
+        assertEquals("Zeynep Çelik", bulunanlar.get(0).tamAd());
+    }
+
+    @Test
+    @DisplayName("Ad ve soyad araması harf büyüklüğüne ve Türkçe harflere duyarsızdır")
+    void adSoyadIleArama() {
+        assertEquals("1001", defter.ogrenciAra("DEM").get(0).getOgrenciNo());
+        assertEquals("1002", defter.ogrenciAra("celik").get(0).getOgrenciNo());
+        assertEquals("1002", defter.ogrenciAra("ÇELİK").get(0).getOgrenciNo());
+        assertEquals("1003", defter.ogrenciAra("aydin").get(0).getOgrenciNo());
+        assertEquals("1003", defter.ogrenciAra("  Can Ay ").get(0).getOgrenciNo());
+        // "a" harfi Ali, Can Aydın'da var; Zeynep Çelik'te yok
+        assertEquals(2, defter.ogrenciAra("a").size());
+    }
+
+    @Test
+    @DisplayName("Eşleşme yoksa boş liste döner, boş arama metni reddedilir")
+    void aramaSinirDurumlari() {
+        assertTrue(defter.ogrenciAra("xyz").isEmpty());
+        assertThrows(IllegalArgumentException.class, () -> defter.ogrenciAra("   "));
+        assertThrows(IllegalArgumentException.class, () -> defter.ogrenciAra(null));
+    }
+
+    @Test
     @DisplayName("Öğrenci raporu ders ve ortalama bilgisini içerir")
     void ogrenciRaporu() {
         defter.notAta("1001", "KYZ205", 80, 90);
