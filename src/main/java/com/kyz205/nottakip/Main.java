@@ -81,6 +81,9 @@ public class Main {
         secenekEkle("14", "Ders istatistikleri", this::dersIstatistikleri);
         secenekEkle("15", "Harf notu dağılımı", this::harfDagilimi);
         secenekEkle("16", "CSV olarak dışa aktar", this::csvAktar);
+        secenekEkle("17", "Öğrenci ara", this::ogrenciAra);
+        secenekEkle("18", "Öğrencinin ders kaydını sil", this::dersKaydiSil);
+        secenekEkle("19", "Dersin öğretim üyesini değiştir", this::ogretimUyesiDegistir);
     }
 
     private void secenekEkle(String tus, String baslik, Islem islem) {
@@ -175,6 +178,48 @@ public class Main {
         Ogretmen hoca = new Ogretmen(hocaAd, hocaSoyad, brans);
         defter.dersEkle(new Ders(kod, ad, kredi, hoca));
         cikti.println("Ders eklendi.");
+    }
+
+    private void ogrenciAra() {
+        String aranan = oku("Aranacak ad, soyad veya numara: ");
+        List<Ogrenci> bulunanlar = defter.ogrenciAra(aranan);
+        if (bulunanlar.isEmpty()) {
+            cikti.println("Eşleşen öğrenci bulunamadı.");
+            return;
+        }
+        cikti.println(bulunanlar.size() + " öğrenci bulundu:");
+        for (Ogrenci ogrenci : bulunanlar) {
+            cikti.printf(Locale.ROOT, "%s  Ortalama: %.2f%n", ogrenci.rapor(),
+                    defter.ogrenciOrtalamasi(ogrenci.getOgrenciNo()));
+        }
+    }
+
+    private void dersKaydiSil() {
+        String no = oku("Öğrenci no: ");
+        String kod = oku("Ders kodu: ");
+        Ogrenci ogrenci = defter.ogrenciBul(no);
+        Ders ders = defter.dersBul(kod);
+        var not = defter.notGetir(no, kod);
+        String onay = oku(ogrenci.tamAd() + " için " + ders + " kaydı ve notu (" + not.harfNotu()
+                + ") silinecek. Emin misiniz? (E/h): ");
+        if (!onay.equalsIgnoreCase("E")) {
+            cikti.println("İptal edildi.");
+            return;
+        }
+        defter.dersKaydiSil(no, kod);
+        cikti.println("Ders kaydı silindi: " + ogrenci.tamAd() + " - " + ders);
+    }
+
+    private void ogretimUyesiDegistir() {
+        String kod = oku("Ders kodu: ");
+        Ders ders = defter.dersBul(kod);
+        Ogretmen mevcut = ders.getOgretimUyesi();
+        cikti.println("Mevcut öğretim üyesi: " + (mevcut == null ? "Atanmamış" : mevcut.rapor()));
+        String ad = oku("Yeni öğretim üyesi adı: ");
+        String soyad = oku("Yeni öğretim üyesi soyadı: ");
+        String brans = oku("Branş: ");
+        defter.ogretimUyesiAta(kod, new Ogretmen(ad, soyad, brans));
+        cikti.println("Öğretim üyesi güncellendi: " + ders.rapor());
     }
 
     private void ogrenciSil() {

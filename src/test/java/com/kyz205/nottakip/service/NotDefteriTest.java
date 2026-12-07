@@ -229,6 +229,76 @@ class NotDefteriTest {
     }
 
     @Test
+    @DisplayName("Öğrenci numaranın bir parçasıyla aranabilir")
+    void numaraIleArama() {
+        assertEquals(3, defter.ogrenciAra("100").size());
+        List<Ogrenci> bulunanlar = defter.ogrenciAra("1002");
+        assertEquals(1, bulunanlar.size());
+        assertEquals("Zeynep Çelik", bulunanlar.get(0).tamAd());
+    }
+
+    @Test
+    @DisplayName("Ad ve soyad araması harf büyüklüğüne ve Türkçe harflere duyarsızdır")
+    void adSoyadIleArama() {
+        assertEquals("1001", defter.ogrenciAra("DEM").get(0).getOgrenciNo());
+        assertEquals("1002", defter.ogrenciAra("celik").get(0).getOgrenciNo());
+        assertEquals("1002", defter.ogrenciAra("ÇELİK").get(0).getOgrenciNo());
+        assertEquals("1003", defter.ogrenciAra("aydin").get(0).getOgrenciNo());
+        assertEquals("1003", defter.ogrenciAra("  Can Ay ").get(0).getOgrenciNo());
+        // "a" harfi Ali, Can Aydın'da var; Zeynep Çelik'te yok
+        assertEquals(2, defter.ogrenciAra("a").size());
+    }
+
+    @Test
+    @DisplayName("Eşleşme yoksa boş liste döner, boş arama metni reddedilir")
+    void aramaSinirDurumlari() {
+        assertTrue(defter.ogrenciAra("xyz").isEmpty());
+        assertThrows(IllegalArgumentException.class, () -> defter.ogrenciAra("   "));
+        assertThrows(IllegalArgumentException.class, () -> defter.ogrenciAra(null));
+    }
+
+    @Test
+    @DisplayName("Ders kaydı silinince not ve ders listesi güncellenir, diğer kayıtlar korunur")
+    void dersKaydiSil() {
+        defter.notAta("1001", "KYZ205", 90, 90);
+        defter.notAta("1001", "MAT101", 50, 50);
+        defter.notAta("1002", "KYZ205", 60, 60);
+
+        Not silinen = defter.dersKaydiSil("1001", "mat101");
+        assertEquals(50.0, silinen.ortalama(), 0.0001);
+        assertTrue(!defter.ogrenciBul("1001").dersAliyorMu(mat));
+        assertThrows(KayitBulunamadiException.class, () -> defter.notGetir("1001", "MAT101"));
+        assertEquals(90.0, defter.ogrenciOrtalamasi("1001"), 0.0001);
+        assertEquals(2, defter.dersiAlanSayisi("KYZ205"));
+        assertEquals(1, defter.tumNotlar().get("1001").size());
+    }
+
+    @Test
+    @DisplayName("Öğrencinin almadığı dersin kaydı silinemez")
+    void olmayanDersKaydiSilinemez() {
+        assertThrows(KayitBulunamadiException.class, () -> defter.dersKaydiSil("1001", "KYZ205"));
+        assertThrows(KayitBulunamadiException.class, () -> defter.dersKaydiSil("9999", "KYZ205"));
+
+        defter.notAta("1001", "KYZ205", 70, 70);
+        defter.dersKaydiSil("1001", "KYZ205");
+        assertTrue(defter.tumNotlar().isEmpty());
+    }
+
+    @Test
+    @DisplayName("Dersin öğretim üyesi değiştirilir, önceki öğretim üyesi döndürülür")
+    void ogretimUyesiAta() {
+        Ogretmen yeni = new Ogretmen("Mehmet", "Kaya", "Matematik");
+        Ogretmen onceki = defter.ogretimUyesiAta("mat101", yeni);
+
+        assertEquals("Ayşe Yılmaz", onceki.tamAd());
+        assertEquals("Mehmet Kaya", defter.dersBul("MAT101").getOgretimUyesi().tamAd());
+        // Aynı öğretim üyesini paylaşan diğer ders etkilenmemeli
+        assertEquals("Ayşe Yılmaz", defter.dersBul("KYZ205").getOgretimUyesi().tamAd());
+        assertThrows(KayitBulunamadiException.class, () -> defter.ogretimUyesiAta("YOK101", yeni));
+        assertThrows(NullPointerException.class, () -> defter.ogretimUyesiAta("MAT101", null));
+    }
+
+    @Test
     @DisplayName("Öğrenci raporu ders ve ortalama bilgisini içerir")
     void ogrenciRaporu() {
         defter.notAta("1001", "KYZ205", 80, 90);

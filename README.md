@@ -25,8 +25,11 @@ konsol tabanlı bir Java uygulaması.
 - Harf notu dağılımı (ders bazlı veya tüm dersler), konsolda çubuk grafik olarak
 - Genel ve ders bazlı başarı sıralaması
 - Öğrenci ve ders silme (bağlı notlar da temizlenir, onay sorulur)
+- Öğrencinin tek bir dersteki kaydını ve notunu silme
+- Dersin öğretim üyesini değiştirme
 - Verileri metin dosyasına kaydetme ve geri yükleme
 - Genel sıralamayı ve ders not listesini Excel uyumlu CSV dosyasına aktarma
+- Öğrenci arama: ad, soyad veya numaranın bir parçasıyla; büyük/küçük harf ve Türkçe harf duyarsız
 - Açılışta `notdefteri.txt` varsa otomatik yükleme, çıkışta otomatik kaydetme
 - Hatalı girişlerde (0–100 dışı not, mükerrer kayıt, olmayan öğrenci) anlamlı hata mesajları
 
@@ -130,6 +133,9 @@ classDiagram
         +ogrenciSil(String) Ogrenci
         +dersEkle(Ders) void
         +dersSil(String) Ders
+        +ogrenciAra(String) List~Ogrenci~
+        +dersKaydiSil(String,String) Not
+        +ogretimUyesiAta(String,Ogretmen) Ogretmen
         +notAta(String,String,double,double) Not
         +notGetir(String,String) Not
         +ogrenciOrtalamasi(String) double
@@ -304,6 +310,9 @@ Program açıldığında numaralı bir menü görünür:
 14) Ders istatistikleri
 15) Harf notu dağılımı
 16) CSV olarak dışa aktar
+17) Öğrenci ara
+18) Öğrencinin ders kaydını sil
+19) Dersin öğretim üyesini değiştir
 0) Çıkış (veriler otomatik kaydedilir)
 Seçiminiz:
 ```
@@ -400,7 +409,7 @@ alanlar çift tırnak içine alınır.
 
 ## Testler
 
-JUnit 5 ile yazılmış 55 birim testi bulunur:
+JUnit 5 ile yazılmış 64 birim testi bulunur:
 
 | Test sınıfı | Kapsam |
 |-------------|--------|
@@ -408,10 +417,10 @@ JUnit 5 ile yazılmış 55 birim testi bulunur:
 | `HarfNotuTest` | Harf sınırları ve katsayılar |
 | `OgrenciTest` | Boş alan doğrulaması, ders ekleme/çıkarma, eşitlik |
 | `DersTest` | Kredi doğrulaması, kod normalizasyonu, öğretim üyesi raporu |
-| `NotDefteriTest` | Not atama, mükerrer kayıt, silme, sınıf ortalaması, ders istatistikleri, harf dağılımı, kredi ağırlıklı ortalama, sıralama |
+| `NotDefteriTest` | Not atama, mükerrer kayıt, silme, arama, ders kaydı silme, öğretim üyesi değiştirme, sınıf ortalaması, ders istatistikleri, harf dağılımı, kredi ağırlıklı ortalama, sıralama |
 | `DosyaYoneticisiTest` | Kaydet/yükle döngüsü, ayırıcı karakter kaçışı, eksik alan ve hatalı dosya |
 | `CsvDisaAktariciTest` | Sıralama ve ders notu CSV çıktısı, özel karakter kaçışı, boş defter |
-| `MainTest` | Menünün uçtan uca denenmesi: sıralama, geçersiz seçim, hata mesajı, oturumlar arası kayıt, girdi sonu |
+| `MainTest` | Menünün uçtan uca denenmesi: sıralama, arama, ders kaydı silme, öğretim üyesi değiştirme, geçersiz seçim, hata mesajı, oturumlar arası kayıt, girdi sonu |
 | `YerelAyarTest` | Türkçe yerel ayarda ders kodu dönüşümü (i/İ), ondalık ayırıcı ve eşitlik tutarlılığı |
 
 ```bash
@@ -430,6 +439,6 @@ olarak nokta kullanılır. Testler Türkçe ve İngilizce yerel ayarların ikisi
 | En az 1 kalıtım veya arayüz | `Kisi` kalıtımı ve `Raporlanabilir` arayüzü |
 | Koleksiyon veya dosya G/Ç | Her ikisi: `HashMap`/`ArrayList`/`EnumMap` ve `DosyaYoneticisi`, `CsvDisaAktarici` |
 | UML sınıf diyagramı | Yukarıda (Mermaid) ve `docs/uml.puml` |
-| En az 3 birim testi | 55 test |
+| En az 3 birim testi | 64 test |
 | README.md | Bu dosya |
 | GitHub reposu | `kyz205-proje-grup-4` |

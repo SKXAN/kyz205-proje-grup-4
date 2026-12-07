@@ -5,6 +5,7 @@ import com.kyz205.nottakip.model.DersIstatistigi;
 import com.kyz205.nottakip.model.HarfNotu;
 import com.kyz205.nottakip.model.Not;
 import com.kyz205.nottakip.model.Ogrenci;
+import com.kyz205.nottakip.model.Ogretmen;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -81,6 +82,19 @@ public class NotDefteri {
         return ders;
     }
 
+    /**
+     * Dersin öğretim üyesini değiştirir ve önceki öğretim üyesini döndürür
+     * (daha önce atanmamışsa null). Ders kayıtlı değilse
+     * KayitBulunamadiException fırlatır.
+     */
+    public Ogretmen ogretimUyesiAta(String dersKodu, Ogretmen yeni) {
+        Objects.requireNonNull(yeni, "Öğretim üyesi null olamaz.");
+        Ders ders = dersBul(dersKodu);
+        Ogretmen onceki = ders.getOgretimUyesi();
+        ders.setOgretimUyesi(yeni);
+        return onceki;
+    }
+
     public Ogrenci ogrenciBul(String ogrenciNo) {
         Ogrenci ogrenci = ogrenciler.get(ogrenciNo);
         if (ogrenci == null) {
@@ -103,6 +117,46 @@ public class NotDefteri {
 
     public Collection<Ders> tumDersler() {
         return Collections.unmodifiableCollection(dersler.values());
+    }
+
+    // ---------------------------------------------------------------- arama
+
+    private static final Locale TURKCE = Locale.forLanguageTag("tr-TR");
+
+    /**
+     * Numarasında, adında veya soyadında aranan metin geçen öğrencileri kayıt
+     * sırasıyla döndürür. Büyük/küçük harf ayrımı yapılmaz ve Türkçe harfler
+     * sade karşılıklarıyla eşleşir; örneğin "celik" araması "Çelik" soyadını bulur.
+     * Arama metni boşsa IllegalArgumentException fırlatır.
+     */
+    public List<Ogrenci> ogrenciAra(String aranan) {
+        if (aranan == null || aranan.isBlank()) {
+            throw new IllegalArgumentException("Arama metni boş olamaz.");
+        }
+        String anahtar = sadelestir(aranan.trim());
+        List<Ogrenci> bulunanlar = new ArrayList<>();
+        for (Ogrenci ogrenci : ogrenciler.values()) {
+            if (sadelestir(ogrenci.getOgrenciNo()).contains(anahtar)
+                    || sadelestir(ogrenci.tamAd()).contains(anahtar)) {
+                bulunanlar.add(ogrenci);
+            }
+        }
+        return bulunanlar;
+    }
+
+    /**
+     * Karşılaştırma için metni küçük harfe çevirir ve Türkçe harfleri sade
+     * karşılıklarına indirger (ç-c, ğ-g, ı-i, ö-o, ş-s, ü-u). Küçültme her
+     * bilgisayarda aynı sonucu versin diye Türkçe yerel ayar açıkça verilir.
+     */
+    private static String sadelestir(String metin) {
+        return metin.toLowerCase(TURKCE)
+                .replace('ç', 'c')
+                .replace('ğ', 'g')
+                .replace('ı', 'i')
+                .replace('ö', 'o')
+                .replace('ş', 's')
+                .replace('ü', 'u');
     }
 
     // ------------------------------------------------------------------ not
@@ -131,6 +185,24 @@ public class NotDefteri {
                     ogrenci.tamAd() + " için " + ders.getKod() + " dersine not girilmemiş.");
         }
         return not;
+    }
+
+    /**
+     * Öğrencinin bir dersteki kaydını siler: notu kaldırır ve dersi öğrencinin
+     * ders listesinden çıkarır. Silinen notu döndürür. Öğrenci o dersi
+     * almıyorsa KayitBulunamadiException fırlatır.
+     */
+    public Not dersKaydiSil(String ogrenciNo, String dersKodu) {
+        Ogrenci ogrenci = ogrenciBul(ogrenciNo);
+        Ders ders = dersBul(dersKodu);
+        Not silinen = notGetir(ogrenci.getOgrenciNo(), ders.getKod());
+        Map<String, Not> ogrencininNotlari = notlar.get(ogrenci.getOgrenciNo());
+        ogrencininNotlari.remove(ders.getKod());
+        if (ogrencininNotlari.isEmpty()) {
+            notlar.remove(ogrenci.getOgrenciNo());
+        }
+        ogrenci.dersCikar(ders);
+        return silinen;
     }
 
     /** Öğrencinin aldığı derslerin notlarını ders sırasıyla döndürür. */

@@ -97,4 +97,38 @@ class MainTest {
         assertTrue(ekran.contains("Program sonlandırıldı."));
         assertTrue(Files.exists(veri));
     }
+
+    @Test
+    @DisplayName("Öğrenci arama menüsü eşleşenleri ortalamalarıyla listeler")
+    void ogrenciArama() {
+        String ekran = calistir(geciciKlasor.resolve("veri.txt"), "11\n17\ncelik\n17\nyok\n0\n");
+        assertTrue(ekran.contains("17) Öğrenci ara"));
+        assertTrue(ekran.contains("1 öğrenci bulundu:"));
+        assertTrue(ekran.contains("2024002 - Zeynep Çelik (3 ders)  Ortalama: 89.12"));
+        assertTrue(ekran.contains("Eşleşen öğrenci bulunamadı."));
+    }
+
+    @Test
+    @DisplayName("Ders kaydı silme onay ister ve öğrenci raporuna yansır")
+    void dersKaydiSilme() {
+        String ekran = calistir(geciciKlasor.resolve("veri.txt"),
+                "11\n18\n2024001\nmat101\nh\n18\n2024001\nmat101\nE\n4\n2024001\n0\n");
+        assertTrue(ekran.contains("İptal edildi."));
+        assertTrue(ekran.contains("Ders kaydı silindi: Ali Demir - MAT101 Matematik I"));
+        assertTrue(ekran.contains("=== 2024001 - Ali Demir (1 ders) ==="));
+    }
+
+    @Test
+    @DisplayName("Öğretim üyesi değiştirme ders listesine yansır ve dosyaya kaydedilir")
+    void ogretimUyesiDegistirme() {
+        Path veri = geciciKlasor.resolve("veri.txt");
+        String ekran = calistir(veri, "11\n19\nkyz101\nVeli\nKara\nFizik\n0\n");
+        assertTrue(ekran.contains("Mevcut öğretim üyesi: Ayşe Yılmaz (Bilgisayar Mühendisliği)"));
+        assertTrue(ekran.contains(
+                "Öğretim üyesi güncellendi: KYZ101 Programlamaya Giriş (3 kredi) - Veli Kara"));
+
+        String ikinciAcilis = calistir(veri, "8\n0\n");
+        assertTrue(ikinciAcilis.contains("KYZ101 Programlamaya Giriş (3 kredi) - Veli Kara"));
+        assertTrue(ikinciAcilis.contains("KYZ205 Nesne Tabanlı Programlama (4 kredi) - Ayşe Yılmaz"));
+    }
 }

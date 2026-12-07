@@ -38,6 +38,9 @@ programda hangi menü seçeneğine karşılık geldiğini belirt.
 | Ders istatistikleri (en yüksek/en düşük not, başarı oranı) | 14 |
 | Harf notu dağılımı (çubuk grafik) | 15 |
 | CSV olarak dışa aktarma | 16 |
+| Öğrenci arama (ad, soyad veya numara) | 17 |
+| Öğrencinin tek bir dersteki kaydını silme | 18 |
+| Dersin öğretim üyesini değiştirme | 19 |
 
 ## 3. Tasarım
 
@@ -154,7 +157,7 @@ secenekEkle("15", "Harf notu dağılımı", this::harfDagilimi);
 
 ## 5. Test
 
-Projede JUnit 5 ile yazılmış 55 birim testi vardır; tamamı Türkçe ve İngilizce yerel ayarda geçmektedir.
+Projede JUnit 5 ile yazılmış 64 birim testi vardır; tamamı Türkçe ve İngilizce yerel ayarda geçmektedir.
 
 | Test sınıfı | Test sayısı | Ne test ediyor |
 |-------------|-------------|----------------|
@@ -162,10 +165,10 @@ Projede JUnit 5 ile yazılmış 55 birim testi vardır; tamamı Türkçe ve İng
 | `HarfNotuTest` | 3 | Harf sınırları, sınırın hemen altı, katsayılar |
 | `OgrenciTest` | 5 | Boş alan doğrulaması, ders ekleme ve çıkarma, eşitlik |
 | `DersTest` | 4 | Kredi doğrulaması, ders kodunun büyük harfe çevrilmesi, rapor metni |
-| `NotDefteriTest` | 17 | Not atama, silme, sınıf ortalaması, istatistikler, harf dağılımı, sıralama |
+| `NotDefteriTest` | 23 | Not atama, silme, arama, ders kaydı silme, öğretim üyesi değiştirme, sınıf ortalaması, istatistikler, harf dağılımı, sıralama |
 | `DosyaYoneticisiTest` | 6 | Kaydet/yükle döngüsü, ayırıcı karakter kaçışı, eksik alan, bozuk dosya |
 | `CsvDisaAktariciTest` | 5 | CSV başlık ve satırları, özel karakter kaçışı, boş defter |
-| `MainTest` | 6 | Menünün uçtan uca denenmesi: hazır girdi verilir, ekran çıktısı kontrol edilir |
+| `MainTest` | 9 | Menünün uçtan uca denenmesi: hazır girdi verilir, ekran çıktısı kontrol edilir |
 | `YerelAyarTest` | 4 | Türkçe yerel ayarda ders kodu dönüşümü, ondalık ayırıcı, eşitlik ve hashCode tutarlılığı |
 
 Birim testlerine ek olarak program elle de denenmiştir; koşum kayıtları

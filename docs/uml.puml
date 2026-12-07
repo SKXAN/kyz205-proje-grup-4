@@ -98,6 +98,9 @@ package service {
     + ogrenciSil(String): Ogrenci
     + dersEkle(Ders): void
     + dersSil(String): Ders
+    + ogrenciAra(String): List<Ogrenci>
+    + dersKaydiSil(String, String): Not
+    + ogretimUyesiAta(String, Ogretmen): Ogretmen
     + ogrenciBul(String): Ogrenci
     + dersBul(String): Ders
     + notAta(String, String, double, double): Not

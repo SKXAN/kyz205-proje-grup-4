@@ -28,7 +28,7 @@ Süre 10 dakika sunum + 5 dakika soru olarak planlanmıştır; verilen süreye g
 5. **UML sınıf diyagramı:** `docs/uml.png`. Vurgulanacaklar: `Kisi` kalıtımı,
    `Raporlanabilir` arayüzü, `NotDefteri` merkezde, dosya sınıfları ayrı.
 6. **OOP ilkeleri:** Raporun 3.3 bölümündeki tablo; her ilke için bir satır kod.
-7. **Testler:** 55 birim testi, test sınıfı tablosu, `mvnw.cmd test` çıktısı.
+7. **Testler:** 64 birim testi, test sınıfı tablosu, `mvnw.cmd test` çıktısı.
 8. **GitHub süreci:** Branch yapısı, PR listesi, Insights → Contributors grafiği.
 9. **Sonuç:** Neler yapıldı, ileride ne eklenebilir.
 
@@ -51,6 +51,7 @@ Gösterim:
 | 5 | `3` → `2024010`, `KYZ205`, `80`, `90` | Geçerli not: ortalama 86, harf notu BA anında hesaplanıyor. |
 | 6 | `4` → `2024010` | Öğrenci raporu: dersler, ortalama ve GANO. |
 | 7 | `6` | Genel başarı sıralaması, kredi ağırlıklı ortalamaya göre. |
+| 7b | `17` → `celik` | Arama: Türkçe harf yazmadan da "Çelik" bulunuyor. |
 | 8 | `14` → `KYZ205` | Ders istatistikleri: en yüksek, en düşük, başarı oranı. |
 | 9 | `15` → `KYZ205` | Harf notu dağılımı, çubuk grafik. |
 | 10 | `16` → `KYZ205` → Enter | CSV dosyası üretiliyor; Excel'de açıp gösterin. |
@@ -99,7 +100,7 @@ Model sınıfları `IllegalArgumentException`, arama işlemleri `KayitBulunamadi
 fırlatıyor. `Main` bunları yakalayıp mesaj gösteriyor, program çalışmaya devam ediyor.
 
 **Testleri nasıl yazdınız?**
-JUnit 5 ile 55 test. Hesaplar (ortalama, harf notu, sıralama), dosya kaydet/yükle döngüsü
+JUnit 5 ile 64 test. Hesaplar (ortalama, harf notu, sıralama), dosya kaydet/yükle döngüsü
 ve menünün kendisi test ediliyor. Menü testinde klavye yerine hazır girdi veriliyor,
 ekrana yazılanlar kontrol ediliyor. Ayrıca testler Türkçe yerel ayarda da koşuluyor; bu sayede
 `fiz101` kodunun `FİZ101` olması gibi yalnızca Türkçe ayarlı bilgisayarda çıkan bir hata yakalandı.
