@@ -224,6 +224,7 @@ kyz205-proje-grup-4/
 │   ├── HAFTALIK_ILERLEME.md      Hafta hafta yapılan işler
 │   ├── RAPOR_TASLAGI.md          Proje raporu
 │   ├── SUNUM_SENARYOSU.md        Sunum akışı, canlı gösterim adımları, olası sorular
+│   ├── sunum.pptx                Dönem sonu sunumu slaytları
 │   ├── test-sonuclari.md         Birim testi koşum kayıtları
 │   └── manuel-test.md            Elle yapılan test çıktıları
 └── src/
