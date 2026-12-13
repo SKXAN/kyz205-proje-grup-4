@@ -6,3 +6,5 @@ mvnw text eol=lf
 *.xml text
 *.txt text
 *.puml text
+*.pptx binary
+*.png binary

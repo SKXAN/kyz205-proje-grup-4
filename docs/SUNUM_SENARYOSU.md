@@ -8,29 +8,35 @@ Süre 10 dakika sunum + 5 dakika soru olarak planlanmıştır; verilen süreye g
 
 | # | Bölüm | Süre | Anlatan | Slayt |
 |---|-------|------|---------|-------|
-| 1 | Açılış: proje adı, ekip ve roller | 0:30 | Ayşe | Başlık, Ekip |
-| 2 | Problem ve amaç, şartnamedeki gereksinimler | 1:00 | Ayşe | Problem, Gereksinimler |
-| 3 | Tasarım: UML diyagramı ve paket yapısı | 1:30 | Kamer | UML |
-| 4 | OOP ilkeleri koddan örneklerle | 1:30 | Kamer | OOP İlkeleri |
-| 5 | Canlı gösterim | 3:00 | Kamer | (program ekranı) |
-| 6 | Testler: birim testleri ve elle yapılan testler | 1:00 | Hasan | Testler |
-| 7 | GitHub süreci: branch, commit, PR | 1:00 | Kamer | GitHub |
-| 8 | Sonuç ve gelecek çalışmalar | 0:30 | Ayşe | Sonuç |
+| 1 | Açılış: proje adı, ekip ve roller | 0:30 | Ayşe | 1, 2 |
+| 2 | Problem ve amaç, şartnamedeki gereksinimler | 1:00 | Ayşe | 3, 4 |
+| 3 | Tasarım: UML diyagramı ve paket yapısı | 1:30 | Kamer | 5 |
+| 4 | OOP ilkeleri koddan örneklerle | 1:30 | Kamer | 6 |
+| 5 | Canlı gösterim | 3:00 | Kamer | 7, ardından program ekranı |
+| 6 | Testler: birim testleri ve elle yapılan testler | 1:00 | Hasan | 8 |
+| 7 | GitHub süreci: branch, commit, PR | 1:00 | Kamer | 9 |
+| 8 | Sonuç ve gelecek çalışmalar | 0:30 | Ayşe | 10 |
 
 ## 2. Slayt içerikleri
 
+Slaytlar `docs/sunum.pptx` dosyasındadır. Her slaytın konuşmacı notunda kimin anlatacağı
+ve söylenecekler yazılıdır; PowerPoint'te Sunucu Görünümü ile sunum sırasında görülebilir.
+
 1. **Başlık:** Öğrenci Not Takip Sistemi, KYZ205, Grup 4, üye adları.
-2. **Ekip ve roller:** README'deki ekip tablosu.
-3. **Problem ve amaç:** Notların elle takibi hataya açık; sistem ortalama, harf notu,
-   sıralama ve raporu otomatik üretir.
+2. **Ekip ve roller:** Üyeler, rolleri, sorumlulukları ve branch adları.
+3. **Problem ve amaç:** Notların elle takibi hataya açık; sağda notun girilmesinden
+   rapora kadar dört adım, örnek değerlerle (80 ve 90 → 86.0 → BA).
 4. **Gereksinimler:** Şartnamedeki 5 minimum özellik ve karşılık gelen menü seçenekleri;
-   yanında ek özellikler (silme, istatistik, harf dağılımı, CSV, otomatik kaydetme).
-5. **UML sınıf diyagramı:** `docs/uml.png`. Vurgulanacaklar: `Kisi` kalıtımı,
+   yanında 8 ek özellik.
+5. **UML sınıf diyagramı:** Sadeleştirilmiş gösterim. Vurgulanacaklar: `Kisi` kalıtımı,
    `Raporlanabilir` arayüzü, `NotDefteri` merkezde, dosya sınıfları ayrı.
-6. **OOP ilkeleri:** Raporun 3.3 bölümündeki tablo; her ilke için bir satır kod.
-7. **Testler:** 64 birim testi, test sınıfı tablosu, `mvnw.cmd test` çıktısı.
-8. **GitHub süreci:** Branch yapısı, PR listesi, Insights → Contributors grafiği.
-9. **Sonuç:** Neler yapıldı, ileride ne eklenebilir.
+6. **OOP ilkeleri:** Kapsülleme, kalıtım, çok biçimlilik, soyutlama; her biri için koddan bir satır.
+7. **Canlı gösterim:** Programın gerçek çıktısı ve gösterim adımlarının özeti. Bu slayttan
+   programa geçilir; program açılmazsa slayttaki çıktı üzerinden anlatılır.
+8. **Testler:** 64 birim testi, test sınıfı başına test sayısı, Türkçe yerel ayarda yakalanan hata.
+9. **GitHub süreci:** Branch yapısı ve Pull Request akışı. İstenirse GitHub'da
+   Pull requests ve Insights → Contributors sayfaları gösterilir.
+10. **Sonuç:** Neler yapıldı, ileride ne eklenebilir; sorular.
 
 ## 3. Canlı gösterim adımları
 
@@ -116,8 +122,8 @@ ile giriyor. Hafta hafta yapılanlar `docs/HAFTALIK_ILERLEME.md` dosyasında.
 ## 5. Sunum öncesi kontrol listesi
 
 - [ ] `mvnw.cmd test` çalıştırıldı, bütün testler geçiyor
-- [ ] `docs/uml.png` üretildi ve slayta eklendi
-- [ ] Ekran görüntüleri slaytlarda
+- [ ] `docs/sunum.pptx` sunum bilgisayarında açıldı; yazılar ve diyagram düzgün görünüyor
+- [ ] Yedek olarak slaytların PDF kopyası ve program ekran görüntüleri hazır
 - [ ] Canlı gösterim en az bir kez baştan sona prova edildi
 - [ ] Sunum bilgisayarında Java kurulu ve `calistir.cmd` açılıyor
 - [ ] Herkes kendi bölümünü ve olası soruları okudu
