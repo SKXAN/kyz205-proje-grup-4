@@ -22,7 +22,8 @@ branch'ine Pull Request ile girmiştir. Tarihler commit tarihidir.
 | 10 | 08.12.2026 | Kamer | Öğrenci arama: ad, soyad veya numaraya göre, Türkçe harf duyarsız (59 test). *19–25 Ekim haftasının telafisi* | #12 |
 | 10 | 08.12.2026 | Kamer | Öğrencinin tek bir dersteki kaydını ve notunu silme (62 test). *16–22 Kasım haftasının telafisi* | #12 |
 | 10 | 08.12.2026 | Kamer | Dersin öğretim üyesini değiştirme (64 test); belgeler güncellendi. *30 Kasım–6 Aralık haftasının telafisi* | #12 |
-| 11 | 14.12.2026 | Kamer | Dönem sonu sunumunun slaytları hazırlandı (`docs/sunum.pptx`: 10 slayt, her slaytta konuşmacı notu); sunum senaryosu slaytlara göre güncellendi | |
+| 11 | 14.12.2026 | Kamer | Dönem sonu sunumunun slaytları hazırlandı (`docs/sunum.pptx`: 10 slayt, her slaytta konuşmacı notu); sunum senaryosu slaytlara göre güncellendi | #13 |
+| 11 | 20.12.2026 | Kamer | Sunum slaytları sadeleştirildi: tasarım slaytına kısa açıklamalar ve anlatım sırası eklendi, ilkeler slaytı kod yerine projeden örneklerle yazıldı; sunum senaryosu güncellendi | |
 
 **Telafi notu:** 19–25 Ekim, 16–22 Kasım ve 30 Kasım–6 Aralık haftalarında Kamer'in commit'i
 bulunmamaktadır (ilk iki haftada Hasan'ın commit'i vardır). Bu haftalar için planlanan

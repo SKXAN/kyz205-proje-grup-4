@@ -11,7 +11,7 @@ Süre 10 dakika sunum + 5 dakika soru olarak planlanmıştır; verilen süreye g
 | 1 | Açılış: proje adı, ekip ve roller | 0:30 | Ayşe | 1, 2 |
 | 2 | Problem ve amaç, şartnamedeki gereksinimler | 1:00 | Ayşe | 3, 4 |
 | 3 | Tasarım: UML diyagramı ve paket yapısı | 1:30 | Kamer | 5 |
-| 4 | OOP ilkeleri koddan örneklerle | 1:30 | Kamer | 6 |
+| 4 | Nesne tabanlı programlama ilkeleri, projeden örneklerle | 1:30 | Kamer | 6 |
 | 5 | Canlı gösterim | 3:00 | Kamer | 7, ardından program ekranı |
 | 6 | Testler: birim testleri ve elle yapılan testler | 1:00 | Hasan | 8 |
 | 7 | GitHub süreci: branch, commit, PR | 1:00 | Kamer | 9 |
@@ -29,11 +29,12 @@ ve söylenecekler yazılıdır; PowerPoint'te Sunucu Görünümü ile sunum sır
 4. **Gereksinimler:** Şartnamedeki 5 minimum özellik ve karşılık gelen menü seçenekleri;
    yanında 8 ek özellik.
 5. **UML sınıf diyagramı:** Sadeleştirilmiş gösterim. Vurgulanacaklar: `Kisi` kalıtımı,
-   `Raporlanabilir` arayüzü, `NotDefteri` merkezde, dosya sınıfları ayrı.
-6. **OOP ilkeleri:** Kapsülleme, kalıtım, çok biçimlilik, soyutlama; her biri için koddan bir satır.
+   `Raporlanabilir` arayüzü, `NotDefteri` merkezde, dosya sınıfları ayrı. Her kutunun altında
+   kısa açıklama var; anlatım slayttaki 1 (model), 2 (service), 3 (Main) sırasıyla yapılır.
+6. **Nesne tabanlı programlama ilkeleri:** Kapsülleme, kalıtım, çok biçimlilik, soyutlama; her biri için projeden bir örnek (slaytta kod yok).
 7. **Canlı gösterim:** Programın gerçek çıktısı ve gösterim adımlarının özeti. Bu slayttan
    programa geçilir; program açılmazsa slayttaki çıktı üzerinden anlatılır.
-8. **Testler:** 64 birim testi, test sınıfı başına test sayısı, Türkçe yerel ayarda yakalanan hata.
+8. **Testler:** 64 birim testi, test sınıfı başına test sayısı, testlerin koşulduğu iki yerel ayar.
 9. **GitHub süreci:** Branch yapısı ve Pull Request akışı. İstenirse GitHub'da
    Pull requests ve Insights → Contributors sayfaları gösterilir.
 10. **Sonuç:** Neler yapıldı, ileride ne eklenebilir; sorular.
@@ -108,8 +109,7 @@ fırlatıyor. `Main` bunları yakalayıp mesaj gösteriyor, program çalışmaya
 **Testleri nasıl yazdınız?**
 JUnit 5 ile 64 test. Hesaplar (ortalama, harf notu, sıralama), dosya kaydet/yükle döngüsü
 ve menünün kendisi test ediliyor. Menü testinde klavye yerine hazır girdi veriliyor,
-ekrana yazılanlar kontrol ediliyor. Ayrıca testler Türkçe yerel ayarda da koşuluyor; bu sayede
-`fiz101` kodunun `FİZ101` olması gibi yalnızca Türkçe ayarlı bilgisayarda çıkan bir hata yakalandı.
+ekrana yazılanlar kontrol ediliyor. Ayrıca testler Türkçe yerel ayarda da koşuluyor.
 
 **Ortalama nasıl hesaplanıyor?**
 Ders ortalaması vizenin %40'ı ile finalin %60'ı. Genel ortalama derslerin kredi ağırlıklı
