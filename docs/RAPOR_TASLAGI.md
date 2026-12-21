@@ -3,23 +3,17 @@
 **Grup:** 4
 **Üyeler:** Kamer Kaan Şahin, Hasan Enes Yıldırım, Ayşe Eroğlu
 **Repo:** https://github.com/SKXAN/kyz205-proje-grup-4
-**Tarih:** 21.12.2026
+**Tarih:** 22.12.2026
 
 ---
 
 ## 1. Proje Tanımı ve Amaç
 
-[Ayşe doldurur]
-
-Sistemin ne yaptığını 3–5 cümleyle anlat: hangi problemi çözüyor, kim kullanır,
-girdi ve çıktılar neler. README'nin ilk paragrafından yararlanabilirsin.
+Öğrenci Not Takip Sistemi, öğrencilerin ders notlarını kaydeden, ortalama ve harf notu hesaplayan, sınıf ortalaması ile başarı sıralamasını raporlayan konsol tabanlı bir Java uygulamasıdır. Notların elle takip edilmesi hataya açıktır: ortalama yanlış hesaplanabilir, harf notu sınırları karıştırılabilir, geçersiz bir not fark edilmeden kaydedilebilir. Bu proje, bu işlemleri kuralları kodun içinde tanımlı olan tek bir programda toplar. Programı bir öğretim elemanı ya da öğrenci işleri görevlisi kullanır; menüden öğrenci ve ders tanımlar, öğrenciye vize ve final notu girer. Program ortalamayı (vize %40, final %60), harf notunu ve genel ağırlıklı not ortalamasını (GANO) hesaplar, verileri dosyaya kaydeder ve yeniden açıldığında otomatik olarak yükler.
 
 ## 2. Gereksinimler
 
-[Ayşe doldurur]
-
-Şartnamedeki "minimum özellikler" listesini maddeler halinde yaz ve her birinin
-programda hangi menü seçeneğine karşılık geldiğini belirt.
+Proje şartnamesinde Öğrenci Not Takip Sistemi için beş minimum özellik tanımlanmıştır. Aşağıdaki tabloda her özelliğin programda hangi menü seçeneğiyle karşılandığı gösterilmiştir. Şartnamede her projede zorunlu tutulan teknik öğeler de karşılanmıştır: en az üç sınıf (11 sınıf, 1 arayüz ve 1 enum vardır), kalıtım ve arayüz ilişkisi, kapsülleme, koleksiyon kullanımı, dosya okuma/yazma, istisna yönetimi ve en az üç birim testi (64 test vardır).
 
 | Gereksinim | Menü seçeneği |
 |------------|---------------|
@@ -279,20 +273,20 @@ Testler `mvnw.cmd test` komutuyla koşulur. 21.12.2026 tarihli koşumun özeti:
   Pull Request ile birleştirilir.
 - Çalışma haftalık commit'lerle yürütülmüştür. Hafta hafta yapılan işler ve ilgili PR'lar
   `docs/HAFTALIK_ILERLEME.md` dosyasında listelenir.
-- 21.12.2026 itibarıyla `main` dalında 43 commit vardır; 14 Pull Request açılmış, 13'ü birleştirilmiştir.
+- 22.12.2026 itibarıyla `main` dalında 51 commit vardır; 17 Pull Request açılmış, 16'sı birleştirilmiştir.
 - Commit'lerin haftalara ve üyelere dağılımı: https://github.com/SKXAN/kyz205-proje-grup-4/graphs/contributors
 
 ## 7. Görev Dağılımı
 
 | Üye | Roller | Yaptığı işler |
 |-----|--------|---------------|
-| Kamer Kaan Şahin | GitHub, Tasarım | Repo ve branch düzeni, PR birleştirme, UML, sınıf tasarımı, uygulama kodu ve birim testleri |
+| Kamer Kaan Şahin | GitHub, Tasarım | Repo ve branch düzeni, PR birleştirme, UML, sınıf tasarımı, uygulama kodu ve birim testleri, proje raporu ve sunum slaytları |
 | Hasan Enes Yıldırım | Test/Kalite | Birim testlerinin koşulması ve kaydı, programın elle test edilmesi |
-| Ayşe Eroğlu | Dokümantasyon | [Ayşe doldurur] |
+| Ayşe Eroğlu | Dokümantasyon | README'ye programın ekran görüntülerinin eklenmesi |
 
 ## 8. Karşılaşılan Zorluklar ve Çözümler
 
-[Ayşe doldurur: 2–3 madde. Aşağıdakiler teknik taraftan örneklerdir.]
+Proje boyunca karşılaşılan başlıca zorluklar ve bulunan çözümler aşağıdadır.
 
 - **Windows konsolunda Türkçe karakterler bozuk görünüyordu.** `calistir.cmd` içinde kod
   sayfası UTF-8 yapıldı (`chcp 65001`) ve Java'ya çıktı kodlaması parametreyle verildi.
