@@ -3,7 +3,7 @@
 **Grup:** 4
 **Üyeler:** Kamer Kaan Şahin, Hasan Enes Yıldırım, Ayşe Eroğlu
 **Repo:** https://github.com/SKXAN/kyz205-proje-grup-4
-**Tarih:** [GG.AA.YYYY]
+**Tarih:** 21.12.2026
 
 ---
 
@@ -46,9 +46,9 @@ programda hangi menü seçeneğine karşılık geldiğini belirt.
 
 ### 3.1 UML Sınıf Diyagramı
 
-[docs/uml.png görselini buraya ekle]
+![UML sınıf diyagramı](uml.png)
 
-Diyagramın kaynağı `docs/uml.puml` dosyasındadır; README'de Mermaid sürümü de bulunur.
+Diyagram `docs/uml.puml` dosyasındaki tanımlara göre çizilmiştir; README'de Mermaid sürümü de bulunur.
 
 ### 3.2 Sınıfların Sorumlulukları
 
@@ -151,9 +151,91 @@ secenekEkle("14", "Ders istatistikleri", this::dersIstatistikleri);
 secenekEkle("15", "Harf notu dağılımı", this::harfDagilimi);
 ```
 
-### 4.3 Ekran Görüntüleri
+### 4.3 Program Çıktıları
 
-[Menü, öğrenci raporu, başarı sıralaması, harf dağılımı: `docs/ekran-goruntuleri/` klasöründen eklenecek]
+Aşağıdaki çıktılar programın kendisinden alınmıştır: örnek veriler yüklendikten (menü 11)
+sonra ilgili menü seçenekleri çalıştırılmıştır. Programın çalışırken alınmış ekran görüntüleri
+[`ekran-goruntuleri/`](ekran-goruntuleri/) klasöründedir.
+
+![Ana menü](ekran-goruntuleri/01-ana-menu.png)
+
+![Öğrenci raporu](ekran-goruntuleri/06-ogrenci-raporu.png)
+
+![Harf notu dağılımı](ekran-goruntuleri/09-harf-dagilimi.png)
+
+**Ana menü**
+
+```text
+=== Öğrenci Not Takip Sistemi ===
+
+1) Öğrenci ekle
+2) Öğretim üyesi ile ders ekle
+3) Not ata (vize/final)
+4) Öğrenci raporu
+5) Ders sınıf ortalaması
+6) Genel başarı sıralaması
+7) Ders bazlı başarı sıralaması
+8) Öğrenci ve ders listesi
+9) Dosyaya kaydet
+10) Dosyadan yükle
+11) Örnek verileri yükle
+12) Öğrenci sil
+13) Ders sil
+14) Ders istatistikleri
+15) Harf notu dağılımı
+16) CSV olarak dışa aktar
+17) Öğrenci ara
+18) Öğrencinin ders kaydını sil
+19) Dersin öğretim üyesini değiştir
+0) Çıkış (veriler otomatik kaydedilir)
+```
+
+**Öğrenci raporu** (menü 4, öğrenci no `2024002`)
+
+```text
+=== 2024002 - Zeynep Çelik (3 ders) ===
+KYZ205   Nesne Tabanlı Programlama      Vize:  95.0  Final:  92.0  Ortalama:  93.20  Harf: AA
+MAT101   Matematik I                    Vize:  88.0  Final:  91.0  Ortalama:  89.80  Harf: BA
+KYZ101   Programlamaya Giriş            Vize:  80.0  Final:  85.0  Ortalama:  83.00  Harf: BB
+Genel Ortalama: 89.12   GANO: 3.55
+```
+
+**Genel başarı sıralaması** (menü 6)
+
+```text
+Sıra  No         Ad Soyad                 Ortalama  GANO
+1     2024002    Zeynep Çelik                89.12  3.55
+2     2024001    Ali Demir                   79.00  2.64
+3     2024003    Can Aydın                   54.34  0.50
+```
+
+**Ders istatistikleri** (menü 14, ders kodu `KYZ205`)
+
+```text
+=== KYZ205 Nesne Tabanlı Programlama (4 kredi) - Ayşe Yılmaz ===
+Öğrenci sayısı : 3
+Sınıf ortalaması: 77.40
+En yüksek       : 93.20 (Zeynep Çelik)
+En düşük        : 51.00 (Can Aydın)
+Geçen / Kalan   : 2 / 1
+Başarı oranı    : %66.7
+```
+
+**Harf notu dağılımı** (menü 15, ders kodu `KYZ205`)
+
+```text
+=== Harf Dağılımı: KYZ205 Nesne Tabanlı Programlama ===
+AA    1   33.3%  *
+BA    1   33.3%  *
+BB    0    0.0%  
+CB    0    0.0%  
+CC    0    0.0%  
+DC    0    0.0%  
+DD    0    0.0%  
+FD    1   33.3%  *
+FF    0    0.0%  
+Toplam not sayısı: 3
+```
 
 ## 5. Test
 
@@ -174,7 +256,21 @@ Projede JUnit 5 ile yazılmış 64 birim testi vardır; tamamı Türkçe ve İng
 Birim testlerine ek olarak program elle de denenmiştir; koşum kayıtları
 `docs/test-sonuclari.md`, elle yapılan denemelerin çıktıları `docs/manuel-test.md` dosyasındadır.
 
-[`mvnw.cmd test` çıktısının ekran görüntüsü]
+Testler `mvnw.cmd test` komutuyla koşulur. 21.12.2026 tarihli koşumun özeti:
+
+```text
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0 -- in com.kyz205.nottakip.MainTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0 -- in com.kyz205.nottakip.model.DersTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0 -- in com.kyz205.nottakip.model.HarfNotuTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0 -- in com.kyz205.nottakip.model.NotTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0 -- in com.kyz205.nottakip.model.OgrenciTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0 -- in com.kyz205.nottakip.service.CsvDisaAktariciTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0 -- in com.kyz205.nottakip.service.DosyaYoneticisiTest
+[INFO] Tests run: 23, Failures: 0, Errors: 0, Skipped: 0 -- in com.kyz205.nottakip.service.NotDefteriTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0 -- in com.kyz205.nottakip.YerelAyarTest
+[INFO] Tests run: 64, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+```
 
 ## 6. GitHub Süreci
 
@@ -183,8 +279,8 @@ Birim testlerine ek olarak program elle de denenmiştir; koşum kayıtları
   Pull Request ile birleştirilir.
 - Çalışma haftalık commit'lerle yürütülmüştür. Hafta hafta yapılan işler ve ilgili PR'lar
   `docs/HAFTALIK_ILERLEME.md` dosyasında listelenir.
-- Toplam commit ve PR sayısı: [teslimden önce repo → Insights sayfasından yazılacak]
-- [Commit grafiği ekran görüntüsü: repo → Insights → Contributors]
+- 21.12.2026 itibarıyla `main` dalında 43 commit vardır; 14 Pull Request açılmış, 13'ü birleştirilmiştir.
+- Commit'lerin haftalara ve üyelere dağılımı: https://github.com/SKXAN/kyz205-proje-grup-4/graphs/contributors
 
 ## 7. Görev Dağılımı
 

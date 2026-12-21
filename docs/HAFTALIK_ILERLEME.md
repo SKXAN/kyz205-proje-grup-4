@@ -23,7 +23,8 @@ branch'ine Pull Request ile girmiştir. Tarihler commit tarihidir.
 | 10 | 08.12.2026 | Kamer | Öğrencinin tek bir dersteki kaydını ve notunu silme (62 test). *16–22 Kasım haftasının telafisi* | #12 |
 | 10 | 08.12.2026 | Kamer | Dersin öğretim üyesini değiştirme (64 test); belgeler güncellendi. *30 Kasım–6 Aralık haftasının telafisi* | #12 |
 | 11 | 14.12.2026 | Kamer | Dönem sonu sunumunun slaytları hazırlandı (`docs/sunum.pptx`: 10 slayt, her slaytta konuşmacı notu); sunum senaryosu slaytlara göre güncellendi | #13 |
-| 11 | 20.12.2026 | Kamer | Sunum slaytları sadeleştirildi: tasarım slaytına kısa açıklamalar ve anlatım sırası eklendi, ilkeler slaytı kod yerine projeden örneklerle yazıldı; sunum senaryosu güncellendi | |
+| 11 | 20.12.2026 | Kamer | Sunum slaytları sadeleştirildi: tasarım slaytına kısa açıklamalar ve anlatım sırası eklendi, ilkeler slaytı kod yerine projeden örneklerle yazıldı; sunum senaryosu güncellendi | #14 |
+| 12 | 21.12.2026 | Kamer | Programın çalışırken alınmış ekran görüntüleri (`docs/ekran-goruntuleri/`) ve UML sınıf diyagramı görseli (`docs/uml.png`) eklendi; rapor taslağına görseller yerleştirildi, README güncellendi; teslim edilecek proje raporu (Word) hazırlandı | |
 
 **Telafi notu:** 19–25 Ekim, 16–22 Kasım ve 30 Kasım–6 Aralık haftalarında Kamer'in commit'i
 bulunmamaktadır (ilk iki haftada Hasan'ın commit'i vardır). Bu haftalar için planlanan
@@ -33,9 +34,8 @@ geliştirmeler 08.12.2026 tarihinde yapılmış ve tabloda telafi olarak işaret
 
 | İş | Sorumlu |
 |----|---------|
-| Program ekran görüntüleri (`docs/ekran-goruntuleri/`) ve README'ye eklenmesi | Ayşe |
-| UML görselinin üretilmesi (`docs/uml.png`) | Ayşe |
-| Raporun 1, 2 ve 8. bölümlerinin tamamlanması | Ayşe |
+| Ekran görüntülerinin (`docs/ekran-goruntuleri/`) README'ye eklenmesi | Ayşe |
+| Rapor taslağının (`docs/RAPOR_TASLAGI.md`) 1, 2 ve 8. bölümlerinin tamamlanması | Ayşe |
 | Her yeni sürümde testlerin yeniden koşulması ve `docs/test-sonuclari.md` dosyasına işlenmesi | Hasan |
 | Dönem sonu sunumu: canlı gösterim provası (slaytlar `docs/sunum.pptx`, akış `docs/SUNUM_SENARYOSU.md`) | Tüm ekip |
 | Son kod gözden geçirmesi ve teslim öncesi kontrol | Kamer |

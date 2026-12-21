@@ -206,7 +206,7 @@ classDiagram
     MenuSecenegi --> Islem
 ```
 
-PlantUML kaynağı: [docs/uml.puml](docs/uml.puml)
+PlantUML kaynağı: [docs/uml.puml](docs/uml.puml) · Görsel: [docs/uml.png](docs/uml.png)
 
 ## Proje Yapısı
 
@@ -219,10 +219,12 @@ kyz205-proje-grup-4/
 ├── README.md
 ├── docs/
 │   ├── uml.puml                  UML sınıf diyagramı (PlantUML)
+│   ├── uml.png                   UML sınıf diyagramı (görsel)
 │   ├── GOREV_DAGILIMI.md         Roller ve haftalık plan
 │   ├── GITHUB_ADIMLARI.md        Branch / commit / PR rehberi
 │   ├── HAFTALIK_ILERLEME.md      Hafta hafta yapılan işler
 │   ├── RAPOR_TASLAGI.md          Proje raporu
+│   ├── ekran-goruntuleri/        Programın çalışırken alınmış ekran görüntüleri
 │   ├── SUNUM_SENARYOSU.md        Sunum akışı, canlı gösterim adımları, olası sorular
 │   ├── sunum.pptx                Dönem sonu sunumu slaytları
 │   ├── test-sonuclari.md         Birim testi koşum kayıtları
@@ -439,7 +441,8 @@ olarak nokta kullanılır. Testler Türkçe ve İngilizce yerel ayarların ikisi
 | En az 3 sınıf | 11 sınıf + 1 arayüz + 1 enum |
 | En az 1 kalıtım veya arayüz | `Kisi` kalıtımı ve `Raporlanabilir` arayüzü |
 | Koleksiyon veya dosya G/Ç | Her ikisi: `HashMap`/`ArrayList`/`EnumMap` ve `DosyaYoneticisi`, `CsvDisaAktarici` |
-| UML sınıf diyagramı | Yukarıda (Mermaid) ve `docs/uml.puml` |
+| UML sınıf diyagramı | Yukarıda (Mermaid), `docs/uml.puml` ve `docs/uml.png` |
+| Proje raporu | `docs/RAPOR_TASLAGI.md` |
 | En az 3 birim testi | 64 test |
 | README.md | Bu dosya |
 | GitHub reposu | `kyz205-proje-grup-4` |
