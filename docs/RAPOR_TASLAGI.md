@@ -273,7 +273,7 @@ Testler `mvnw.cmd test` komutuyla koşulur. 21.12.2026 tarihli koşumun özeti:
   Pull Request ile birleştirilir.
 - Çalışma haftalık commit'lerle yürütülmüştür. Hafta hafta yapılan işler ve ilgili PR'lar
   `docs/HAFTALIK_ILERLEME.md` dosyasında listelenir.
-- 22.12.2026 itibarıyla `main` dalında 51 commit vardır; 17 Pull Request açılmış, 16'sı birleştirilmiştir.
+- 22.12.2026 itibarıyla `main` dalında 56 commit vardır; 19 Pull Request açılmış, 18'i birleştirilmiştir.
 - Commit'lerin haftalara ve üyelere dağılımı: https://github.com/SKXAN/kyz205-proje-grup-4/graphs/contributors
 
 ## 7. Görev Dağılımı
