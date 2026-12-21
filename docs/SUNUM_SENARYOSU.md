@@ -1,8 +1,9 @@
 # Sunum Senaryosu
 
-Dönem sonu sunumu için konuşma planı, canlı gösterim adımları ve olası sorular.
-Süre 10 dakika sunum + 5 dakika soru olarak planlanmıştır; verilen süreye göre
-"Canlı gösterim" bölümü kısaltılıp uzatılabilir.
+Dönem sonu sunumu için konuşma planı, programın gösterim adımları ve olası sorular.
+Süre yaklaşık 8,5 dakika sunum + 5 dakika soru olarak planlanmıştır. Program sunum sırasında
+açılmaz; 7. slayttaki ekran görüntüleri üzerinden anlatılır. Programı görmek isteyen olursa
+3. bölümdeki adımlar izlenir.
 
 ## 1. Akış ve süre
 
@@ -12,7 +13,7 @@ Süre 10 dakika sunum + 5 dakika soru olarak planlanmıştır; verilen süreye g
 | 2 | Problem ve amaç, şartnamedeki gereksinimler | 1:00 | Ayşe | 3, 4 |
 | 3 | Tasarım: UML diyagramı ve paket yapısı | 1:30 | Kamer | 5 |
 | 4 | Nesne tabanlı programlama ilkeleri, projeden örneklerle | 1:30 | Kamer | 6 |
-| 5 | Canlı gösterim | 3:00 | Kamer | 7, ardından program ekranı |
+| 5 | Program çalışırken: ekran görüntüleriyle anlatım | 1:30 | Kamer | 7 |
 | 6 | Testler: birim testleri ve elle yapılan testler | 1:00 | Hasan | 8 |
 | 7 | GitHub süreci: branch, commit, PR | 1:00 | Kamer | 9 |
 | 8 | Sonuç ve gelecek çalışmalar | 0:30 | Ayşe | 10 |
@@ -32,14 +33,16 @@ ve söylenecekler yazılıdır; PowerPoint'te Sunucu Görünümü ile sunum sır
    `Raporlanabilir` arayüzü, `NotDefteri` merkezde, dosya sınıfları ayrı. Her kutunun altında
    kısa açıklama var; anlatım slayttaki 1 (model), 2 (service), 3 (Main) sırasıyla yapılır.
 6. **Nesne tabanlı programlama ilkeleri:** Kapsülleme, kalıtım, çok biçimlilik, soyutlama; her biri için projeden bir örnek (slaytta kod yok).
-7. **Canlı gösterim:** Programın gerçek çıktısı ve gösterim adımlarının özeti. Bu slayttan
-   programa geçilir; program açılmazsa slayttaki çıktı üzerinden anlatılır.
+7. **Program çalışırken:** Programın üç gerçek ekran görüntüsü: hatalı notun reddedilmesi,
+   öğrenci raporu ve başarı sıralaması. Program açılmaz, görüntüler sırayla anlatılır.
 8. **Testler:** 64 birim testi, test sınıfı başına test sayısı, testlerin koşulduğu iki yerel ayar.
 9. **GitHub süreci:** Branch yapısı ve Pull Request akışı. İstenirse GitHub'da
    Pull requests ve Insights → Contributors sayfaları gösterilir.
 10. **Sonuç:** Neler yapıldı, ileride ne eklenebilir; sorular.
 
-## 3. Canlı gösterim adımları
+## 3. Programın gösterimi (istenirse)
+
+Sunumda program açılmaz. Programı çalışırken görmek isteyen olursa aşağıdaki adımlar izlenir.
 
 Hazırlık (sunumdan önce):
 
@@ -124,6 +127,6 @@ ile giriyor. Hafta hafta yapılanlar `docs/HAFTALIK_ILERLEME.md` dosyasında.
 - [ ] `mvnw.cmd test` çalıştırıldı, bütün testler geçiyor
 - [ ] `docs/sunum.pptx` sunum bilgisayarında açıldı; yazılar ve diyagram düzgün görünüyor
 - [ ] Yedek olarak slaytların PDF kopyası ve program ekran görüntüleri hazır
-- [ ] Canlı gösterim en az bir kez baştan sona prova edildi
+- [ ] Program, istenirse gösterilebilmesi için bir kez baştan sona denendi
 - [ ] Sunum bilgisayarında Java kurulu ve `calistir.cmd` açılıyor
 - [ ] Herkes kendi bölümünü ve olası soruları okudu
