@@ -27,7 +27,8 @@ branch'ine Pull Request ile girmiştir. Tarihler commit tarihidir.
 | 12 | 21.12.2026 | Kamer | Programın çalışırken alınmış ekran görüntüleri (`docs/ekran-goruntuleri/`) ve UML sınıf diyagramı görseli (`docs/uml.png`) eklendi; rapor taslağına görseller yerleştirildi, README güncellendi; teslim edilecek proje raporu (Word) hazırlandı | #15 |
 | 12 | 21.12.2026 | Kamer | Sunumun 7. slaytı canlı gösterim yerine programın ekran görüntüleriyle anlatılacak şekilde yeniden düzenlendi; sunum senaryosu buna göre güncellendi | #16 |
 | 12 | 22.12.2026 | Ayşe | README'ye programın ekran görüntüleri eklendi | #17 |
-| 12 | 22.12.2026 | Kamer | Rapor taslağının 1, 2, 7 ve 8. bölümleri tamamlandı | |
+| 12 | 22.12.2026 | Kamer | Rapor taslağının 1, 2, 7 ve 8. bölümleri tamamlandı | #18 |
+| 12 | 22.12.2026 | Kamer | Teslim öncesi son kontrol: 64 birim testi yeniden koşuldu ve sonuç `docs/test-sonuclari.md` dosyasına işlendi; rapor taslağındaki sayılar güncellendi | #19 |
 
 **Telafi notu:** 19–25 Ekim, 16–22 Kasım ve 30 Kasım–6 Aralık haftalarında Kamer'in commit'i
 bulunmamaktadır (ilk iki haftada Hasan'ın commit'i vardır). Bu haftalar için planlanan
@@ -37,6 +38,4 @@ geliştirmeler 08.12.2026 tarihinde yapılmış ve tabloda telafi olarak işaret
 
 | İş | Sorumlu |
 |----|---------|
-| Her yeni sürümde testlerin yeniden koşulması ve `docs/test-sonuclari.md` dosyasına işlenmesi | Hasan |
 | Dönem sonu sunumu: sunum provası (slaytlar `docs/sunum.pptx`, akış `docs/SUNUM_SENARYOSU.md`) | Tüm ekip |
-| Son kod gözden geçirmesi ve teslim öncesi kontrol | Kamer |
