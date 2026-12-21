@@ -326,6 +326,24 @@ Program açılırken çalışma klasöründe `notdefteri.txt` varsa onu otomatik
 **0** ile çıkarken mevcut verileri aynı dosyaya otomatik kaydeder. Böylece
 girilen kayıtlar bir sonraki açılışta hazır gelir.
 
+### Ekran görüntüleri
+
+Program açıldığında gelen ana menü:
+
+![Ana menü](docs/ekran-goruntuleri/01-ana-menu.png)
+
+Öğrenci raporu (menü 4):
+
+![Öğrenci raporu](docs/ekran-goruntuleri/06-ogrenci-raporu.png)
+
+Genel başarı sıralaması (menü 6):
+
+![Genel başarı sıralaması](docs/ekran-goruntuleri/07-genel-siralama.png)
+
+Harf notu dağılımı (menü 15):
+
+![Harf notu dağılımı](docs/ekran-goruntuleri/09-harf-dagilimi.png)
+
 ### Örnek akış
 
 1. `2` → Ders ekle: `KYZ205`, `Nesne Tabanlı Programlama`, kredi `4`, öğretim üyesi `Ayşe Yılmaz`, branş `Bilgisayar`
